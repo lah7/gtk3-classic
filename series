@@ -30,3 +30,4 @@ notebook_wheel_scroll.patch
 treeview__alternating_row_colours.patch
 window__rgba-visual.patch
 fixes__primary_selection.patch
+fixes__css_background_image_blurry.patch
