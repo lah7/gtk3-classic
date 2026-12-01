@@ -92,7 +92,7 @@ source=(
 	# https://gitlab.archlinux.org/archlinux/packaging/packages/gtk3/-/raw/$__arch_pkg_commit/gtk-query-immodules-3.0.hook"
 	gtk-query-immodules-3.0.hook
 )
-sha256sums=('09a197b901f840c6114e4fb93b53ab1485a22c5e1015497a3b934ce87e75fbb7'
+sha256sums=('e5d6d1bffcbca1588c1846589ac23bf6be1b97fe89fa4adedc54b58757f4f932'
             '5723d1d2c0e69ce2e7f36973560a2297f6288e1fdfa4f6946104347080c7fc8c'
             '9785368d56b851e52de00eec852fc56f636dbc66d53c74d9b102e7c060f69533'
             '760bd3d65b3c5c0be19311d3b9d2be1f33c3bec198bc470de5afe23f5d488b8f'
