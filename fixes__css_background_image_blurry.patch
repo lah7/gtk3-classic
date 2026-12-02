@@ -1,42 +1,83 @@
-Index: gtk+3.0-3.24.52/gtk/gtkcsspositionvalue.c
+Index: gtk+3.0-3.24.52/gtk/gtkrenderbackground.c
 ===================================================================
---- gtk+3.0-3.24.52.orig/gtk/gtkcsspositionvalue.c
-+++ gtk+3.0-3.24.52/gtk/gtkcsspositionvalue.c
-@@ -17,6 +17,8 @@
+--- gtk+3.0-3.24.52.orig/gtk/gtkrenderbackground.c
++++ gtk+3.0-3.24.52/gtk/gtkrenderbackground.c
+@@ -55,6 +55,40 @@ struct _GtkThemingBackground {
+   GtkRoundedBox boxes[N_BOXES];
+ };
  
- #include "config.h"
- 
-+#include <math.h>
-+
- #include "gtkcsspositionvalueprivate.h"
- 
- #include "gtkcssnumbervalueprivate.h"
-@@ -292,13 +294,19 @@ _gtk_css_position_value_try_parse (GtkCs
- }
- 
- double
-+_gtkclassic_round_css_position (double position)
++double
++_gtkclassic_css_position_value_get_x(cairo_t           *cr,
++                                     const GtkCssValue *position,
++                                     double             one_hundred_percent)
 +{
-+  return round(position);
++  cairo_surface_t* surface = cairo_get_target(cr);
++
++  double scale_x;
++  double scale_y;
++
++  cairo_surface_get_device_scale(surface, &scale_x, &scale_y);
++
++  double value = _gtk_css_position_value_get_x (position, one_hundred_percent);
++
++  return round(value * scale_x) / scale_x;
 +}
 +
 +double
- _gtk_css_position_value_get_x (const GtkCssValue *position,
-                                double             one_hundred_percent)
- {
-   g_return_val_if_fail (position != NULL, 0.0);
-   g_return_val_if_fail (position->class == &GTK_CSS_VALUE_POSITION, 0.0);
++_gtkclassic_css_position_value_get_y(cairo_t           *cr,
++                                     const GtkCssValue *position,
++                                     double             one_hundred_percent)
++{
++  cairo_surface_t* surface = cairo_get_target(cr);
++
++  double scale_x;
++  double scale_y;
++
++  cairo_surface_get_device_scale(surface, &scale_x, &scale_y);
++
++  double value = _gtk_css_position_value_get_y (position, one_hundred_percent);
++
++  return round(value * scale_y) / scale_y;
++}
++
+ static void
+ _gtk_theming_background_paint_color (GtkThemingBackground *bg,
+                                      cairo_t              *cr,
+@@ -170,8 +204,8 @@ _gtk_theming_background_paint_layer (Gtk
+   if (hrepeat == GTK_CSS_REPEAT_STYLE_NO_REPEAT && vrepeat == GTK_CSS_REPEAT_STYLE_NO_REPEAT)
+     {
+       cairo_translate (cr,
+-                       _gtk_css_position_value_get_x (pos, width - image_width),
+-                       _gtk_css_position_value_get_y (pos, height - image_height));
++                       _gtkclassic_css_position_value_get_x (cr, pos, width - image_width),
++                       _gtkclassic_css_position_value_get_y (cr, pos, height - image_height));
+       /* shortcut for normal case */
+       _gtk_css_image_draw (image, cr, image_width, image_height);
+     }
+@@ -250,14 +284,14 @@ _gtk_theming_background_paint_layer (Gtk
+       cairo_destroy (cr2);
  
--  return _gtk_css_number_value_get (position->x, one_hundred_percent);
-+  return _gtkclassic_round_css_position(_gtk_css_number_value_get (position->x, one_hundred_percent));
- }
+       cairo_set_source_surface (cr, surface,
+-                                _gtk_css_position_value_get_x (pos, width - image_width),
+-                                _gtk_css_position_value_get_y (pos, height - image_height));
++                                _gtkclassic_css_position_value_get_x (cr, pos, width - image_width),
++                                _gtkclassic_css_position_value_get_y (cr, pos, height - image_height));
+       cairo_pattern_set_extend (cairo_get_source (cr), CAIRO_EXTEND_REPEAT);
+       cairo_surface_destroy (surface);
  
- double
-@@ -308,6 +316,6 @@ _gtk_css_position_value_get_y (const Gtk
-   g_return_val_if_fail (position != NULL, 0.0);
-   g_return_val_if_fail (position->class == &GTK_CSS_VALUE_POSITION, 0.0);
+       if (hrepeat == GTK_CSS_REPEAT_STYLE_NO_REPEAT)
+         {
+-          fill_rect.x = _gtk_css_position_value_get_x (pos, width - image_width);
++          fill_rect.x = _gtkclassic_css_position_value_get_x (cr, pos, width - image_width);
+           fill_rect.width = image_width;
+         }
+       else
+@@ -268,7 +302,7 @@ _gtk_theming_background_paint_layer (Gtk
  
--  return _gtk_css_number_value_get (position->y, one_hundred_percent);
-+  return _gtkclassic_round_css_position(_gtk_css_number_value_get (position->y, one_hundred_percent));
- }
- 
+       if (vrepeat == GTK_CSS_REPEAT_STYLE_NO_REPEAT)
+         {
+-          fill_rect.y = _gtk_css_position_value_get_y (pos, height - image_height);
++          fill_rect.y = _gtkclassic_css_position_value_get_y (cr, pos, height - image_height);
+           fill_rect.height = image_height;
+         }
+       else
