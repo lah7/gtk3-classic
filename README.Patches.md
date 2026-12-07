@@ -47,7 +47,7 @@ For applications based on libhandy, libadwaita and GTK 3/4, including those in s
 * Regular colorized icons instead of symbolic icons are used in file chooser dialog.
 * Appearance of print dialog is less "gnomish", natural margins are restored.
 * Controls on windows no longer change their backdrop when the window is not focused.
-  * This default is familar to GTK 2 and Qt.
+  * This default is familiar to GTK 2 and Qt.
   * If you prefer GTK 3's backdrop state, you can restore it by setting the `GTK_BACKDROP=1` environment variable.
 * Status bars are smaller regardless of used theme.
 * File chooser dialog, places sidebar and color chooser dialog use a traditional context menu instead of popover.
@@ -81,7 +81,7 @@ For applications based on libhandy, libadwaita and GTK 3/4, including those in s
   * This makes GTK consistent with other toolkits.
   * See https://gitlab.gnome.org/GNOME/gtk/-/issues/317
 * Fix blurry centered CSS background images [(#142)](https://github.com/lah7/gtk3-classic/pull/142)
-  * Most noticable on classical themes that style the scroll bar thumb.
+  * Most noticeable on classical themes that style the scroll bar thumb.
 
 
 ## Build time
