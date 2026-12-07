@@ -92,7 +92,7 @@ source=(
 	# https://gitlab.archlinux.org/archlinux/packaging/packages/gtk3/-/raw/$__arch_pkg_commit/gtk-query-immodules-3.0.hook"
 	gtk-query-immodules-3.0.hook
 )
-sha256sums=('e5d6d1bffcbca1588c1846589ac23bf6be1b97fe89fa4adedc54b58757f4f932'
+sha256sums=('d58bfd531e238d676f443ef8b39aab22ea3ae1b44569e4ba3f22d164ad598def'
             '5723d1d2c0e69ce2e7f36973560a2297f6288e1fdfa4f6946104347080c7fc8c'
             '9785368d56b851e52de00eec852fc56f636dbc66d53c74d9b102e7c060f69533'
             '760bd3d65b3c5c0be19311d3b9d2be1f33c3bec198bc470de5afe23f5d488b8f'
@@ -120,6 +120,7 @@ sha256sums=('e5d6d1bffcbca1588c1846589ac23bf6be1b97fe89fa4adedc54b58757f4f932'
             '974374f2799aaa48b9ded985c47d2dda45d2fcdcd63f1749e74b243279467d49'
             '9761a289cf93558ec67bb498b765ccb757027b10071da938ff14fca695a0103d'
             'b92a82568a0f5c1c897561efafb55deb2331450d53377ab230def71012d8ccfc'
+            '4222c8e3251cdf703e51ffe294e7c7f1732a5679541fd272781d7eb1f49f039e'
             'bf0e188ba6cfb24b506e4eab7e62a020348cce307d4eecde571227a058c441ad'
             'ba31709dad005ac06a86222ee6ead41175d88f8f61fd4d541770f957383431a7'
             '7c52a25019d52e02254cc7b578d32aeea87c2fd5f708ef71dbeb6b7edd0aa08e'

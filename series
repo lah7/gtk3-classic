@@ -31,3 +31,4 @@ treeview__alternating_row_colours.patch
 window__rgba-visual.patch
 fixes__primary_selection.patch
 fixes__css_background_image_blurry.patch
+other__scrollbar_zoom_long_press_toggleable.patch

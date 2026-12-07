@@ -63,6 +63,9 @@ For applications based on libhandy, libadwaita and GTK 3/4, including those in s
 * "Insert emoji" context menu item of entry fields is hidden.
   * You can restore it by setting `GTKM_INSERT_EMOJI` environment variable.
 * Default Adwaita theme has smaller controls (buttons, fields, tabs, etc.).
+* Optionally disable zoom mode while long-pressing a scrollbar thumb or range control.
+  * By default, GTK 3 uses precise-scrolling when dragging the slider within ~2 seconds.
+  * You can enable this by setting `GTK_SCROLLBAR_DISABLE_ZOOM_LONG_PRESS` environment variable.
 
 
 ## Fixes
