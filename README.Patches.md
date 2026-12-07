@@ -80,6 +80,8 @@ For applications based on libhandy, libadwaita and GTK 3/4, including those in s
   * This refers to an X.org feature that lets you middle click to paste the last highlighted text at the mouse pointer's position. This is separate from your main clipboard (CTRL+C, CTRL+V).
   * This makes GTK consistent with other toolkits.
   * See https://gitlab.gnome.org/GNOME/gtk/-/issues/317
+* Fix blurry centered CSS background images [(#142)](https://github.com/lah7/gtk3-classic/pull/142)
+  * Most noticable on classical themes that style the scroll bar thumb.
 
 
 ## Build time
