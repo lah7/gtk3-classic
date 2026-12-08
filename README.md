@@ -208,7 +208,7 @@ Here are some complementary projects and themes for your classic experience:
 - [Ambiant-MATE theme & icons](https://github.com/lah7/Ambiant-MATE)
 - [@thesquash's gtk3-classic-module](https://github.com/thesquash/gtk3-classic-module) _(featuring many of these patches without needing to recompile GTK 3)_
 - XFCE users might be interested in [this additional patch for the file chooser.](https://patch-diff.githubusercontent.com/raw/lah7/gtk3-classic/pull/94.patch)
-  - Avaliable from the AUR as [`gtk3-classic-xfce`](https://aur.archlinux.org/packages/gtk3-classic-xfce)
+  - Available from the AUR as [`gtk3-classic-xfce`](https://aur.archlinux.org/packages/gtk3-classic-xfce)
 
 
 ## License
