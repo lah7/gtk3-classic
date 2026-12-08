@@ -33,3 +33,4 @@ To remove the value:
 | `GTKM_INSERT_EMOJI=1` | Hide "Insert Emoji" option in text fields | Show this menu option (GTK 3 behaviour)
 | `GTK_NO_TAB_SCROLL=1` | Use the scroll wheel to scroll over tabs (GTK 2 behaviour) | Up to each application to implement (GTK 3 behaviour)
 | `GTK_RELAX_RGBA=1`    |                           | Allows windows to be transparent whenever a compositor is enabled.
+| `GTK_SCROLLBAR_DISABLE_ZOOM_LONG_PRESS=1` |       | Disable activating the zoom mode when long-pressing a scrollbar thumb or range control. |

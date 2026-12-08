@@ -1,0 +1,28 @@
+Index: gtk+3.0-3.24.52/gtk/gtkrange.c
+===================================================================
+--- gtk+3.0-3.24.52.orig/gtk/gtkrange.c
++++ gtk+3.0-3.24.52/gtk/gtkrange.c
+@@ -2656,6 +2656,12 @@ update_initial_slider_position (GtkRange
+     }
+ }
+ 
++static gboolean
++_gtkclassic_is_zooming_enabled_on_long_press ()
++  {
++    return g_strcmp0 (g_getenv ("GTK_SCROLLBAR_DISABLE_ZOOM_LONG_PRESS"), "1") != 0;
++  }
++
+ static void
+ gtk_range_long_press_gesture_pressed (GtkGestureLongPress *gesture,
+                                       gdouble              x,
+@@ -2666,7 +2672,9 @@ gtk_range_long_press_gesture_pressed (Gt
+ 
+   gtk_range_update_mouse_location (range);
+ 
+-  if (priv->mouse_location == priv->slider_gadget && !priv->zoom)
++  if (priv->mouse_location == priv->slider_gadget &&
++      !priv->zoom &&
++      _gtkclassic_is_zooming_enabled_on_long_press())
+     {
+       GtkAllocation slider_alloc;
+ 
